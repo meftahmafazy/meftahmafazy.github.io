@@ -34,14 +34,18 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .rule{border-top:1px solid var(--line)}
 .mute{color:var(--mute)}
 .small{font-size:14px}
-.scroll{overflow-x:auto;display:flex;gap:2px;scrollbar-width:none}
-.scroll a{flex:none}
-.nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:20}
+.nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:20}
 .navin{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
 .brand{flex:none;font:600 18px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
 .links a{color:var(--ink);text-decoration:none;font-size:15px;padding:0 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.links{display:flex;gap:2px}
 .links a:hover{background:var(--mist)}
-@media(min-width:900px){.nav{position:sticky;top:0}}
+.menu{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:transparent;cursor:pointer}
+.menu span{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.menu[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:760px){.menu{display:flex}.links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(0,0,0,.08);padding:4px max(5vw,16px) 12px}.links.open{display:flex}.links a{min-height:50px;padding:0 4px;border-radius:0;border-bottom:1px solid var(--line);font-size:17px;font-weight:500}.links a:last-child{border-bottom:0}.links a:hover{background:transparent;color:var(--gt)}}
 .hero,.contact{background:var(--g);color:var(--k)}
 .hero a,.contact a{color:var(--k)}
 .hero :focus-visible,.contact :focus-visible{outline-color:var(--k)}
@@ -58,7 +62,7 @@ h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02;font-weight:600;margin:0 0 
 .ph{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .ph i{position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;opacity:.85;animation:play 12s linear infinite}
 @keyframes play{from{left:0}to{left:100%}}
-@media(prefers-reduced-motion:reduce){.ph{display:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.ph{display:none}html{scroll-behavior:auto}.menu span{transition:none}}
 .cap{font-size:14px;padding-top:12px;margin:0;max-width:80ch}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0 24px;border-top:1.5px solid var(--k);margin-top:20px;padding-bottom:32px}
 .stats div{padding-top:14px}
@@ -142,7 +146,8 @@ dl.meta dd{margin:0}
 <nav class="nav pad" aria-label="Sections">
   <div class="wrap navin">
     <a class="brand" href="#top">Meftah Mafazy</a>
-    <div class="scroll links">
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <div class="links" id="navlinks">
       <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
     </div>
   </div>
@@ -291,7 +296,7 @@ dl.meta dd{margin:0}
 <footer class="contact band pad" id="contact">
   <div class="wrap">
     <div class="cgrid"><div>
-    <h2>Open to research collaboration and academic positions abroad</h2>
+    <h2>Open to research collaboration</h2>
     <p style="max-width:60ch;margin:0">Write to me about speech and audio analysis, applied machine learning, or teaching collaborations.</p>
     </div><div>
     <div class="mail">
@@ -321,6 +326,13 @@ const R=[
  {y:2023,role:'Lead author',art:'cough',t:'COVID-19 cough sound classification with MFCC and SVM',p:'MFCC features extracted from cough recordings and classified with linear and RBF-kernel SVMs, toward contactless early screening.',n:'0.572',l:'best AUC, linear kernel with C = 0.5',doi:'10.35671/telematika.v16i2.2569',v:'Telematika'}
 ];
 const $=id=>document.getElementById(id);
+const mb=$('menu'),nl=$('navlinks');
+const setMenu=o=>{mb.setAttribute('aria-expanded',String(o));mb.setAttribute('aria-label',o?'Close menu':'Open menu');nl.classList.toggle('open',o)};
+mb.addEventListener('click',()=>setMenu(mb.getAttribute('aria-expanded')!=='true'));
+nl.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nl.classList.contains('open')){setMenu(false);mb.focus()}});
+document.addEventListener('click',e=>{if(nl.classList.contains('open')&&!e.target.closest('.nav'))setMenu(false)});
+matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 $('yr').textContent=new Date().getFullYear();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let P=[],loaded=false;
