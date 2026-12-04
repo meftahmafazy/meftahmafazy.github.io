@@ -1,0 +1,83 @@
+[
+  {
+    "type": "journal",
+    "year": 2026,
+    "title": "The Effect of CLAHE Enhancement for Breast Cancer RSNA Detection",
+    "authors": ["Gregorius Guntur Sunardi Putra", "Muhammad Meftah Mafazy"],
+    "venue": "JAMBI MEDICAL JOURNAL: Jurnal Kedokteran dan Kesehatan",
+    "details": "Vol. 14, Issue 1, pp. 103–111",
+    "doi": "10.22437/jmj.v14i1.52596"
+  },
+  {
+    "type": "journal",
+    "year": 2025,
+    "title": "Audio Feature Analysis and Selection for Deception Detection in Court Proceedings",
+    "authors": ["Muhammad Meftah Mafazy", "Chastine Fatichah", "Anny Yuniarti"],
+    "venue": "JUTI: Jurnal Ilmiah Teknologi Informasi",
+    "details": "Vol. 23, Issue 1, pp. 13–28",
+    "doi": "10.12962/j24068535.v23i1.a1250"
+  },
+  {
+    "type": "thesis",
+    "year": 2025,
+    "title": "Seleksi Fitur Berbasis Metode Filter dan Random Forest untuk Deteksi Muslihat pada Data Audio",
+    "title_en": "Feature Selection based on Filter and Random Forest Method for Deception Detection in Audio Data",
+    "authors": ["Muhammad Meftah Mafazy"],
+    "venue": "Master's thesis, Institut Teknologi Sepuluh Nopember",
+    "details": "Surabaya, Indonesia"
+  },
+  {
+    "type": "conference",
+    "year": 2024,
+    "title": "Deep Learning and Ensemble Approaches to Misinformation Detection in Digital News: A Systematic Review",
+    "authors": ["Brian Rizqi Paradisiaca Darnoto", "Miftahul Hasanah", "Thoha Ikhwanul Haq", "Muhammad Meftah Mafazy", "Jeems Terri Agustinus", "Daniel Siahaan", "Diana Purwitasari"],
+    "venue": "2024 IEEE 10th Information Technology International Seminar (ITIS)",
+    "details": "pp. 151–156, Surabaya, 6–8 November 2024",
+    "doi": "10.1109/ITIS64716.2024.10845709"
+  },
+  {
+    "type": "conference",
+    "year": 2024,
+    "title": "Early Detection of Diabetes with Decision Support: Integrating Sixty-Five Symptoms Through a Forward-Chaining Expert System",
+    "authors": ["Muhammad Meftah Mafazy", "Shintami Chusnul Hidayati"],
+    "venue": "2024 International Conference on Electrical Engineering and Computer Science (ICECOS)",
+    "details": "pp. 189–194, Palembang, 25–26 September 2024",
+    "doi": "10.1109/ICECOS63900.2024.10791211"
+  },
+  {
+    "type": "conference",
+    "year": 2024,
+    "title": "Failure Detection on 3D Printing Images with Color-based Data Augmentation",
+    "authors": ["Frederick William Edlim", "Muhammad Meftah Mafazy", "Dwinanda Bagoes Ansori", "Sebastian Friedheld Klemm", "Diana Purwitasari"],
+    "venue": "2024 International Conference on Smart Computing, IoT and Machine Learning (SIML)",
+    "details": "pp. 151–156, Surakarta, 6–7 June 2024",
+    "doi": "10.1109/SIML61815.2024.10578178"
+  },
+  {
+    "type": "journal",
+    "year": 2024,
+    "title": "Identification of Social Media Posts Containing Self-reported COVID-19 Symptoms using Triple Word Embeddings and Long Short-Term Memory",
+    "authors": ["Raisa Amalia", "Mohammad Reza Faisal", "Fatma Indriani", "Irwan Budiman", "Muhammad Itqan Mazdadi", "Friska Abadi", "Muhammad Meftah Mafazy"],
+    "venue": "Telematika",
+    "details": "Vol. 17, Issue 1, pp. 27–38",
+    "doi": "10.35671/telematika.v17i1.2774"
+  },
+  {
+    "type": "journal",
+    "year": 2023,
+    "title": "Classification of COVID-19 Cough Sounds using Mel Frequency Cepstral Coefficient (MFCC) Feature Extraction and Support Vector Machine",
+    "authors": ["Muhammad Meftah Mafazy", "Mohammad Reza Faisal", "Dwi Kartini", "Fatma Indriani", "Triando Hamonangan Saragih"],
+    "venue": "Telematika",
+    "details": "Vol. 16, Issue 2, pp. 60–68",
+    "doi": "10.35671/telematika.v16i2.2569"
+  },
+  {
+    "type": "thesis",
+    "year": 2023,
+    "title": "Studi Perbandingan Fitur terhadap Kinerja Klasifikasi Audio Batuk untuk Deteksi Dini COVID-19 menggunakan Support Vector Machine",
+    "title_en": "Comparative Study of Feature on the Performance of Cough Audio Classification for Early Detection of COVID-19 using Support Vector Machine (SVM)",
+    "authors": ["Muhammad Meftah Mafazy"],
+    "venue": "Undergraduate thesis, Universitas Lambung Mangkurat",
+    "details": "Banjarbaru, Indonesia"
+  }
+]

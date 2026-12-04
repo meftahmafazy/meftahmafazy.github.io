@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muhammad Meftah Mafazy</title>
+<meta name="description" content="Academic portfolio of Muhammad Meftah Mafazy, lecturer in Digital Business at Universitas Borneo Lestari and researcher in machine learning for speech, audio, images and text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday academic: calm, precise, a researcher's homepage read by committees and collaborators
+   IDEA a speech-analysis window (as in Praat): waveform over spectrogram with a pitch track
+   PICTURE a synthetic utterance drawn full-bleed on the green band; each study gets its own one-ink artwork
+   COLOUR white ground, ink #0b0b10, signal green #00a862 bands, mist #eafaf2 panels; night #07130d
+   TYPE Space Grotesk 500/600 display + Inter text
+   LAYOUT name across the top with links right, analysis window full-bleed beneath, ruled figure row; phone stacks title, picture, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e6f2ea);--mute:light-dark(#47564e,#a2b9ab);--mist:light-dark(#eafaf2,#0d2018);--line:light-dark(#d2e4d9,#21402f);--g:#00a862;--gt:light-dark(#00703f,#45d898);--k:#0b0b10}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.py,.n{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;font-weight:600;margin:0 0 16px;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;font-weight:600;margin:0}
+p{margin:0 0 12px}
+a{color:var(--gt);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gt);outline-offset:2px}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mist{background:var(--mist)}
+.rule{border-top:1px solid var(--line)}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.scroll{overflow-x:auto;display:flex;gap:2px;scrollbar-width:none}
+.scroll a{flex:none}
+.nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:20}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{flex:none;font:600 18px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.links a{color:var(--ink);text-decoration:none;font-size:15px;padding:0 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{background:var(--mist)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.hero,.contact{background:var(--g);color:var(--k)}
+.hero a,.contact a{color:var(--k)}
+.hero :focus-visible,.contact :focus-visible{outline-color:var(--k)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;padding-top:clamp(32px,4.5vw,64px);padding-bottom:28px}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02;font-weight:600;margin:0 0 16px;text-wrap:balance}
+.lede{font-size:17px;max-width:60ch;margin:0}
+.where{margin:10px 0 0;font-size:15px;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:480px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--k);border-radius:999px;font:500 15px Inter,sans-serif;text-decoration:none;background:transparent;color:var(--k);cursor:pointer;white-space:nowrap}
+.btn:hover{background:rgba(11,11,16,.1)}
+.hero .btn.solid,.contact .btn.solid{background:var(--k);color:#fff}
+.spec{position:relative;height:clamp(230px,30vw,360px)}
+.spec canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ph{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ph i{position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;opacity:.85;animation:play 12s linear infinite}
+@keyframes play{from{left:0}to{left:100%}}
+@media(prefers-reduced-motion:reduce){.ph{display:none}html{scroll-behavior:auto}}
+.cap{font-size:14px;padding-top:12px;margin:0;max-width:80ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0 24px;border-top:1.5px solid var(--k);margin-top:20px;padding-bottom:32px}
+.stats div{padding-top:14px}
+.stats b{display:block;font:600 clamp(30px,3.6vw,44px)/1.05 "Space Grotesk",sans-serif}
+.stats span{font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.bio{font-size:17px;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0 0;list-style:none}
+.chips li{padding:6px 12px;border-radius:999px;background:var(--mist);font-size:14px;font-weight:500}
+.mist .chips li{background:var(--bg)}
+.sub{font-size:20px;margin:28px 0 4px}
+.two>div>.sub:first-child{margin-top:0}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--line)}
+.tl .when{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:2px;min-width:8.5em}
+.tl h3{font-size:17px}
+.tl p{margin:4px 0 0;font-size:15px}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.pitch{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,36px);margin:0}
+.pitch q{display:block;font:500 clamp(22px,2.6vw,30px)/1.4 "Space Grotesk",sans-serif;quotes:none;letter-spacing:-.01em}
+mark{background:var(--g);color:var(--k);padding:0 .2em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:20px 0 12px;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;font-size:14px}
+.keys b{font-weight:600;margin-right:6px}
+dl.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;font-size:15px;margin:16px 0 0}
+dl.meta dt{color:var(--mute)}
+dl.meta dd{margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.art{background:var(--mist);aspect-ratio:2/1}
+.art svg{width:100%;height:100%;display:block}
+.cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;font-size:13px}
+.tag{padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tag.lead{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card p{font-size:15px;margin:0}
+.res{display:flex;gap:12px;align-items:baseline;padding-top:12px;border-top:1px solid var(--line);margin-top:auto}
+.res .n{font-size:28px;font-weight:600;line-height:1.1;color:var(--gt);flex:none;max-width:55%}
+.res span{font-size:14px;color:var(--mute)}
+.card .go{font-size:14px;font-weight:500}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip span{color:var(--mute);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] span{color:inherit;opacity:.7}
+#q{flex:1 1 220px;max-width:360px;margin-left:auto;min-height:44px;font:16px Inter,sans-serif;padding:0 14px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent);background:var(--bg);color:var(--ink)}
+.pubs{list-style:none;margin:0;padding:0}
+.pub{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.py{font-size:20px;font-weight:600;padding-top:2px}
+.pub h3{font-size:18px;margin:8px 0 6px}
+.pub h3 a{color:var(--ink);text-decoration-color:var(--g);text-decoration-thickness:2px}
+.pub h3 a:hover{color:var(--gt)}
+.pub p{margin:0 0 4px;font-size:15px}
+.en{color:var(--mute);font-style:italic}
+.ve{color:var(--mute)}
+.act{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:8px!important}
+.doi{font-size:14px;overflow-wrap:anywhere}
+.cite{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.cite:hover{border-color:var(--ink)}
+.ctext{flex-basis:100%;font-size:14px;background:var(--mist);padding:10px 12px;border-radius:8px;user-select:all;overflow-wrap:anywhere}
+.empty{padding:24px 0;color:var(--mute);border-top:1px solid var(--line)}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.skills h3{font-size:16px}
+.contact h2{max-width:22ch}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,72px);align-items:end}
+.mail{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:0 0 20px}
+.mail a{font:600 clamp(22px,3.2vw,36px)/1.2 "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1.5px solid var(--k);padding-top:16px;margin-top:40px;font-size:14px}
+.note{color:#c62828;font-size:14px;font-weight:500;margin:0 0 8px}
+.note:empty{display:none}
+@media(max-width:1020px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.btns{justify-content:flex-start;max-width:none}}
+@media(max-width:680px){.two,.now{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cards,.skills,.keys{grid-template-columns:minmax(0,1fr)}.pub{grid-template-columns:minmax(0,1fr);gap:2px}.tl li{grid-template-columns:minmax(0,1fr)}.brand{font-size:16px}#q{max-width:none;margin-left:0}}
+</style>
+</head>
+<body>
+<nav class="nav pad" aria-label="Sections">
+  <div class="wrap navin">
+    <a class="brand" href="#top">Meftah Mafazy</a>
+    <div class="scroll links">
+      <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="pad"><div class="wrap top">
+    <div>
+      <h1>Muhammad Meftah Mafazy</h1>
+      <p class="lede">Lecturer in Digital Business at Universitas Borneo Lestari. I apply machine learning to speech, audio, images and text, with work on health, security and information integrity.</p>
+      <p class="where">Banjarbaru, Indonesia. Open to positions overseas.</p>
+    </div>
+    <div class="btns">
+      <a class="btn solid" href="mailto:meftah.mafazy@gmail.com">Email me</a>
+      <a class="btn" href="https://scholar.google.com/scholar?q=%22Muhammad+Meftah+Mafazy%22">Google Scholar</a>
+      <a class="btn" href="https://github.com/meftahmafazy">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/search/results/people/?keywords=Muhammad%20Meftah%20Mafazy">LinkedIn</a>
+    </div>
+  </div></div>
+  <div class="spec">
+    <canvas id="cv" role="img" aria-label="Waveform, spectrogram and pitch track of a synthetic speech utterance"></canvas>
+    <div class="ph"><i></i></div>
+  </div>
+  <div class="pad"><div class="wrap">
+    <p class="cap">Illustration: waveform, spectrogram and pitch track of a synthetic utterance, the kind of signal analysed in my audio studies.</p>
+    <div class="stats" id="stats"></div>
+  </div></div>
+</header>
+
+<main>
+<section class="band pad" id="about">
+  <div class="wrap two">
+    <div>
+      <h2>Machine learning for speech, audio, images and text</h2>
+      <p class="bio">I am a lecturer in the undergraduate Digital Business programme at Universitas Borneo Lestari (UNBL) in Banjarbaru, South Kalimantan, and an early-career researcher in applied machine learning.</p>
+      <p class="bio">My studies turn real signals into evidence: detecting deception from courtroom speech, screening COVID-19 from cough sounds, enhancing mammograms for breast cancer detection and tracing misinformation online. The work has appeared at IEEE international conferences and in national journals.</p>
+      <h3 class="sub">Research interests</h3>
+      <ul class="chips">
+        <li>Machine learning</li><li>Deep learning</li><li>Speech processing</li><li>Signal processing</li><li>Computer vision</li><li>Natural language processing</li><li>Data mining</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub">Education</h3>
+      <ol class="tl">
+        <li><span class="when">Aug 2023 – Feb 2025</span><div>
+          <h3>Master of Informatics Engineering</h3>
+          <p>Institut Teknologi Sepuluh Nopember (ITS), Surabaya. GPA 3.67 / 4.00.</p>
+          <p class="mute">Thesis on filter and Random Forest feature selection for deception detection in audio, supervised by Prof. Dr. Eng. Chastine Fatichah and Dr. Anny Yuniarti.</p>
+        </div></li>
+        <li><span class="when">Aug 2019 – Jul 2023</span><div>
+          <h3>Bachelor of Computer Science</h3>
+          <p>Universitas Lambung Mangkurat (ULM), Banjarbaru. GPA 3.56 / 4.00.</p>
+          <p class="mute">Thesis comparing audio features for SVM cough classification toward early COVID-19 detection, supervised by Mohammad Reza Faisal, Ph.D. and Dwi Kartini, M.Kom.</p>
+        </div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band pad mist" id="now">
+  <div class="wrap now">
+    <div>
+      <h2>Current grant: detecting overclaims in startup pitches</h2>
+      <p class="bio">I am leading a study that applies NLP-based machine learning to flag exaggerated or unsubstantiated claims in startup pitch content, funded by a nationally competitive grant for early-career lecturers.</p>
+      <dl class="meta">
+        <dt>Scheme</dt><dd>Penelitian Dosen Pemula (PDP)</dd>
+        <dt>Funder</dt><dd>DPPM, Ministry of Higher Education, Science and Technology (Kemdiktisaintek)</dd>
+        <dt>Status</dt><dd>Ongoing, 2026</dd>
+      </dl>
+    </div>
+    <figure class="pitch">
+      <q>Our app is the <mark>only</mark> platform in Indonesia that <mark>guarantees</mark> <mark>10× revenue growth</mark> for <mark>every</mark> small business.</q>
+      <ul class="keys">
+        <li><b>only</b>exclusivity</li><li><b>guarantees</b>certainty</li><li><b>10× revenue growth</b>unverified magnitude</li><li><b>every</b>universality</li>
+      </ul>
+      <figcaption class="small mute">Illustrative pitch sentence showing the kinds of cues an overclaim detector looks for.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band pad" id="research">
+  <div class="wrap">
+    <h2>Selected research across audio, vision and language</h2>
+    <p class="mute" style="max-width:70ch">Six studies, each with the result that mattered most.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band pad rule" id="publications">
+  <div class="wrap">
+    <div class="phead"><h2>Publications</h2><p class="mute small" id="pcount"></p></div>
+    <div class="ctl">
+      <div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
+      <input id="q" type="search" placeholder="Search title, author or venue" aria-label="Search publications">
+    </div>
+    <p class="note" id="pnote" role="status"></p>
+    <ol class="pubs" id="pubs"></ol>
+  </div>
+</section>
+
+
+<section class="band pad mist" id="experience">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>Teaching and experience</h2>
+        <ol class="tl">
+          <li><span class="when">Mar 2025 – now</span><div>
+            <h3>Lecturer, Universitas Borneo Lestari</h3>
+            <p>I teach information technology courses in the Digital Business programme, including Algorithms and Programming and Introduction to Information Technology.</p>
+            <p>I also serve as acting coordinator of community service at the Institute for Research and Community Service (LPPM).</p>
+          </div></li>
+          <li><span class="when">Oct – Dec 2021</span><div>
+            <h3>Chief lab assistant, Universitas Lambung Mangkurat</h3>
+            <p>Ran the remote Numerical Analysis practicum: bisection, Newton–Raphson, Gauss elimination, regula falsi, secant, trapezoidal rule, numerical differentiation and integration, and interpolation.</p>
+            <p>Set assignments, post-tests and the mid- and final practicum exams; 96% of participants passed.</p>
+          </div></li>
+        </ol>
+      </div>
+      <div>
+        <h2>Honours and awards</h2>
+        <ol class="tl">
+          <li><span class="when">Jul 2026</span><div>
+            <h3>Top 1000 Inspiring Lecturer Program (ILP)</h3>
+            <p class="mute">Paragon Corporation</p>
+            <p>Selected as one of 1,000 lecturers nationwide for a capacity-building programme on teaching competence, with professional development sessions and a network of lecturers from universities across Indonesia.</p>
+          </div></li>
+          <li><span class="when">2026</span><div>
+            <h3>Penelitian Dosen Pemula research grant</h3>
+            <p class="mute">DPPM Kemdiktisaintek</p>
+            <p>Competitive national grant for early-career lecturers, funding the overclaim detection study described above.</p>
+          </div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="skills">
+      <div><h3>Programming</h3><ul class="chips"><li>Python</li></ul></div>
+      <div><h3>Frameworks</h3><ul class="chips"><li>NumPy</li><li>scikit-learn</li><li>TensorFlow</li><li>PyTorch</li><li>Keras</li></ul></div>
+      <div><h3>Tools</h3><ul class="chips"><li>Visual Studio Code</li><li>Jupyter Notebook</li><li>Google Workspace</li><li>Microsoft Office</li><li>draw.io</li></ul></div>
+      <div><h3>Languages</h3><ul class="chips"><li>Indonesian, native</li><li>Banjarese, native</li><li>English, professional working</li></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="contact band pad" id="contact">
+  <div class="wrap">
+    <div class="cgrid"><div>
+    <h2>Open to research collaboration and academic positions abroad</h2>
+    <p style="max-width:60ch;margin:0">Write to me about speech and audio analysis, applied machine learning, or teaching collaborations.</p>
+    </div><div>
+    <div class="mail">
+      <a href="mailto:meftah.mafazy@gmail.com">meftah.mafazy@gmail.com</a>
+      <button class="btn solid" type="button" data-copy="meftah.mafazy@gmail.com">Copy email</button>
+    </div>
+    <div class="btns" style="justify-content:flex-start;max-width:none">
+      <a class="btn" href="https://scholar.google.com/scholar?q=%22Muhammad+Meftah+Mafazy%22">Google Scholar</a>
+      <a class="btn" href="https://github.com/meftahmafazy">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/search/results/people/?keywords=Muhammad%20Meftah%20Mafazy">LinkedIn</a>
+      <a class="btn" href="https://meftahmafazy.github.io">meftahmafazy.github.io</a>
+    </div>
+    </div></div>
+    <div class="foot"><span>© <span id="yr">2026</span> Muhammad Meftah Mafazy</span><span>References available on request</span><span>Updated November 2026</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const ME='Muhammad Meftah Mafazy';
+const R=[
+ {y:2026,role:'Co-author',art:'clahe',t:'CLAHE enhancement for breast cancer detection on RSNA mammograms',p:'Contrast-limited adaptive histogram equalisation (CLAHE) applied to the RSNA mammography dataset before training ResNet50, VGG16 and EfficientNetB0.',n:'61%',l:'accuracy for ResNet50 (F1 0.47), the best of the three architectures',doi:'10.22437/jmj.v14i1.52596',v:'Jambi Medical Journal'},
+ {y:2025,role:'Lead author',art:'wave',t:'Audio features for deception detection in court proceedings',p:'Polygraphs read physiology but miss vocal cues. MFCC, jitter, F0 and PLP features (6,387 in total) from 121 court recordings were reduced with Chi-Square, PCA and RFE, then classified with Random Forest and SVM.',n:'92%',l:'accuracy with Chi-Square feature selection and SVM (+24.32%)',doi:'10.12962/j24068535.v23i1.a1250',v:'JUTI'},
+ {y:2024,role:'Co-author',art:'net',t:'Deep learning for misinformation detection: a systematic review',p:'How deep learning tackles misinformation, from fake news to native advertising. Gaps remain for propaganda, satire, native ads and non-English content; graph-based and quantum fusion models look promising.',n:'Bi-LSTM + BERT',l:'the strongest methods, often combined as hybrids',doi:'10.1109/ITIS64716.2024.10845709',v:'IEEE ITIS 2024'},
+ {y:2024,role:'Co-author',art:'layers',t:'Failure detection on 3D printing images with colour-based augmentation',p:'Filament colours vary widely, which confuses defect detectors. Grayscale and HSV augmentation were applied to networks trained on real failure images; grayscale proved especially effective in some scenarios.',n:'+9',l:'points of recall from colour augmentation',doi:'10.1109/SIML61815.2024.10578178',v:'IEEE SIML 2024'},
+ {y:2024,role:'Co-author',art:'embed',t:'Finding self-reported COVID-19 symptoms on social media',p:'Word2Vec, GloVe and FastText embeddings combined with an LSTM to classify tweets in which users report their own COVID-19 symptoms.',n:'89%',l:'accuracy for the best model (147 × 100 input)',doi:'10.35671/telematika.v17i1.2774',v:'Telematika'},
+ {y:2023,role:'Lead author',art:'cough',t:'COVID-19 cough sound classification with MFCC and SVM',p:'MFCC features extracted from cough recordings and classified with linear and RBF-kernel SVMs, toward contactless early screening.',n:'0.572',l:'best AUC, linear kernel with C = 0.5',doi:'10.35671/telematika.v16i2.2569',v:'Telematika'}
+];
+const $=id=>document.getElementById(id);
+$('yr').textContent=new Date().getFullYear();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let P=[],loaded=false;
+const KN={J:'Journal',C:'Conference',S:'In submission',T:'Thesis'};
+const cnt=k=>P.filter(p=>p.k===k).length;
+const rng=seed=>{let s=seed%2147483647||1;const n=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<6;i++)n();return n};
+const gs=r=>{const u=r()||1e-9,v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const f1=n=>n.toFixed(1);
+
+const renderStats=()=>{const c=k=>loaded?cnt(k):'–';$('stats').innerHTML=[[c('C'),'conference papers'],[c('J'),'journal articles'],[c('T'),'theses, master’s and bachelor’s'],[1,'national research grant, PDP 2026']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')};
+
+const ART={
+ wave(r){let s='';for(let i=0;i<64;i++){const x=14+i*4.6,e=Math.sin(Math.PI*(i+.5)/64)**.5*((i%14)<10?1:.3),h=4+e*60*(.35+.65*r());s+=`<rect x="${f1(x)}" y="${f1(80-h)}" width="2.6" height="${f1(2*h)}" rx="1.3" fill="var(--g)"/>`}return s+'<rect x="118" y="12" width="96" height="136" rx="8" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4"/>'},
+ clahe(r){let s='';for(let h=0;h<2;h++)for(let i=0;i<8;i++)for(let j=0;j<8;j++){const x=h*160+i*20,y=j*20,d=Math.hypot((i*20+10-80)/72,(y+10-80)/62),v=Math.max(0,1-d)*(.55+.45*r()),o=h?.06+.92*v:.16+.28*v;s+=`<rect x="${x+1}" y="${y+1}" width="18" height="18" rx="3" fill="var(--g)" opacity="${o.toFixed(2)}"/>`}return s+'<line x1="160" y1="4" x2="160" y2="156" stroke="var(--ink)" stroke-width="2"/>'},
+ net(r){const n=[];for(let i=0;i<22;i++)n.push([20+r()*280,16+r()*128,3+r()*4]);let s='';n.forEach((a,i)=>n.slice(i+1).forEach(b=>{if(Math.hypot(a[0]-b[0],a[1]-b[1])<66)s+=`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="var(--g)" stroke-opacity=".55" stroke-width="1.5"/>`}));n.forEach((a,i)=>{s+=`<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="${f1(a[2])}" fill="${i%6?'var(--g)':'var(--ink)'}"/>`});return s},
+ layers(r){let s='';for(let k=0;k<20;k++){const y=146-k*6.2,w=34+26*Math.sin(k/19*Math.PI*1.1+.3)+r()*2,bad=k>=11&&k<=13,dx=bad?16:0;s+=`<line x1="${f1(160-w+dx)}" y1="${f1(y)}" x2="${f1(160+w+dx)}" y2="${f1(y)}" stroke="${bad?'var(--ink)':'var(--g)'}" stroke-width="4" stroke-linecap="round"/>`}return s},
+ embed(r){const C=[[78,58],[168,104],[250,56]];let s='';C.forEach((c,ci)=>{for(let i=0;i<24;i++)s+=`<circle cx="${f1(c[0]+gs(r)*20)}" cy="${f1(c[1]+gs(r)*14)}" r="3.4" fill="${ci===1?'var(--ink)':'var(--g)'}" opacity="${ci===1?.9:.75}"/>`});return s},
+ cough(r){let s='';[30,130,230].forEach(b=>{for(let k=0;k<16;k++){const h=(124*Math.exp(-k/5)+8)*(.6+.4*r());s+=`<rect x="${f1(b+k*4.4)}" y="${f1(150-h)}" width="3.2" height="${f1(h)}" rx="1" fill="var(--g)" opacity="${(1-k/20).toFixed(2)}"/>`}});return s}
+};
+$('cards').innerHTML=R.map((c,i)=>`<article class="card">
+ <div class="art"><svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[c.art](rng(i*97+13))}</svg></div>
+ <div class="cb">
+  <p class="tags"><span class="tag">${c.y}</span><span class="tag${c.role==='Lead author'?' lead':''}">${c.role}</span></p>
+  <h3>${esc(c.t)}</h3>
+  <p>${esc(c.p)}</p>
+  <div class="res"><span class="n">${esc(c.n)}</span><span>${esc(c.l)}</span></div>
+  <a class="go" href="https://doi.org/${c.doi}">Read in ${esc(c.v)}</a>
+ </div></article>`).join('');
+
+const safeUrl=u=>/^https?:\/\/[^\s"'<>]+$/i.test(u||'')?u:'';
+const href=p=>p.doi?'https://doi.org/'+encodeURI(p.doi):safeUrl(p.url);
+const isMe=x=>/mafazy/i.test(x||'');
+const cite=p=>`${p.a.join(', ')} (${p.y}). ${p.t}. ${p.v}${p.d?', '+p.d:''}.${p.doi?' https://doi.org/'+p.doi:(safeUrl(p.url)?' '+p.url:'')}`;
+const li=p=>{const au=p.a.map(x=>isMe(x)?`<b>${esc(x)}</b>`:esc(x)).join(', ');const lead=isMe(p.a[0])&&p.k!=='T';const h=href(p);
+ return `<li class="pub"><span class="py">${esc(p.y)}</span><div>
+  <p class="tags"><span class="tag">${KN[p.k]}</span>${lead?'<span class="tag lead">Lead author</span>':''}</p>
+  <h3>${h?`<a href="${esc(h)}">${esc(p.t)}</a>`:esc(p.t)}</h3>
+  ${p.en?`<p class="en">${esc(p.en)}</p>`:''}
+  <p>${au}</p>
+  <p class="ve"><i>${esc(p.v)}</i>${p.d?', '+esc(p.d):''}</p>
+  <p class="act">${p.doi?`<span class="doi">DOI ${esc(p.doi)}</span>`:''}<button class="cite" type="button" data-id="${esc(p.id)}">Copy citation</button></p>
+ </div></li>`};
+let K='all',Q='';
+const drawF=()=>{const F=[['all','All'],['J','Journal'],['C','Conference'],['S','In submission'],['T','Thesis']].filter(([k])=>k==='all'||cnt(k));if(!F.some(f=>f[0]===K))K='all';
+ $('filters').innerHTML=F.map(([k,l])=>`<button class="chip" type="button" id="f-${k}" data-k="${k}" aria-pressed="${k===K}">${l}<span>${k==='all'?P.length:cnt(k)}</span></button>`).join('')};
+const drawP=()=>{const L=P.filter(p=>(K==='all'||p.k===K)&&(!Q||[p.t,p.en||'',p.v,p.a.join(' '),p.y].join(' ').toLowerCase().includes(Q)));
+ $('pubs').innerHTML=L.length?L.map(li).join(''):`<li class="empty">${Q?`No publications match “${esc(Q)}”.`:'No publications of this type yet.'}</li>`;
+ $('pcount').textContent=`Showing ${L.length} of ${P.length}`};
+const refresh=()=>{P.sort((x,y)=>(y.y-x.y)||((y.o||0)-(x.o||0)));renderStats();drawF();drawP()};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;K=b.dataset.k;drawF();drawP()});
+$('q').addEventListener('input',e=>{Q=e.target.value.trim().toLowerCase();drawP()});
+renderStats();
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy],.cite[data-id]');if(!b)return;
+ const p=b.classList.contains('cite')?P.find(x=>x.id===b.dataset.id):null;const txt=p?cite(p):b.dataset.copy;
+ const old=b.dataset.t||(b.dataset.t=b.textContent);
+ const done=m=>{b.textContent=m;setTimeout(()=>{b.textContent=old},1800)};
+ const fail=()=>{done('Select the text to copy');const n=b.nextElementSibling;if(!n||!n.classList.contains('ctext'))b.insertAdjacentHTML('afterend',`<span class="ctext">${esc(txt)}</span>`)};
+ try{navigator.clipboard.writeText(txt).then(()=>done('Copied'),fail)}catch(err){fail()}});
+
+/* publications come from publications.json; add new entries there */
+const str=v=>typeof v==='string'?v.trim():'';
+const cleanDoi=v=>str(v).replace(/^https?:\/\/(dx\.)?doi\.org\//i,'').replace(/^doi:\s*/i,'');
+const TYPES={journal:'J',conference:'C',submission:'S','in submission':'S',thesis:'T'};
+const norm=(o,i)=>{if(!o||typeof o!=='object'||Array.isArray(o))return [null,'is not an object { … }'];
+ const k=TYPES[str(o.type).toLowerCase()],y=Math.round(Number(o.year)),t=str(o.title),v=str(o.venue);
+ const a=Array.isArray(o.authors)?o.authors.map(str).filter(Boolean):str(o.authors).split(',').map(x=>x.trim()).filter(Boolean);
+ const miss=[!k&&'type (journal, conference, submission or thesis)',!(y>1990&&y<2101)&&'year',!t&&'title',!a.length&&'authors',!v&&'venue'].filter(Boolean);
+ if(miss.length)return [null,'needs '+miss.join(', ')];
+ return [{id:'p'+i,k,y,a,t,en:str(o.title_en),v,d:str(o.details),doi:cleanDoi(o.doi),url:str(o.url),o:-i},null]};
+$('pubs').innerHTML='<li class="empty">Loading publications…</li>';
+fetch('publications.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('publications.json was not found (HTTP '+r.status+').');return r.text()}).then(txt=>{
+ let data;try{data=JSON.parse(txt)}catch(e){throw new Error('publications.json is not valid JSON: '+e.message+'.')}
+ if(!Array.isArray(data))throw new Error('publications.json must be a list that starts with [ and ends with ].');
+ const bad=[];P=[];data.forEach((o,i)=>{const [p,err]=norm(o,i);if(p)P.push(p);else bad.push('entry '+(i+1)+' '+err)});
+ loaded=true;refresh();$('pnote').textContent=bad.length?'Skipped in publications.json: '+bad.join('; ')+'.':''})
+ .catch(e=>{const hint=location.protocol==='file:'?' Open the site through a web server (for example VS Code Live Server) instead of opening the file directly.':'';
+  $('pubs').innerHTML=`<li class="empty">Publications could not be loaded. ${esc(e.message)}${hint}</li>`;$('pcount').textContent=''});
+
+const VOW=[[730,1090,2440],[270,2290,3010],[300,870,2240],[530,1840,2480],[570,840,2410]];
+const SEG=(()=>{const r=rng(7),seg=[];let t=.015;while(t<.96){t+=.012+r()*.03;if(r()<.45){const d=.018+r()*.022;seg.push({a:t,b:t+d,k:'f'});t+=d}const d=.045+r()*.07,f=230-90*t;seg.push({a:t,b:Math.min(t+d,.99),k:'v',F:VOW[Math.floor(r()*5)],f0a:f+r()*25,f0b:f-5-r()*15});t+=d}return seg.filter(s=>s.b>s.a)})();
+const at=t=>SEG.find(s=>t>=s.a&&t<s.b);
+const cv=$('cv');
+const lab=(c,t,x,y,right)=>{c.font='500 13px Inter,system-ui,sans-serif';const w=c.measureText(t).width;if(right)x-=w;c.globalAlpha=1;c.fillStyle='#00a862';c.fillRect(x-6,y-3,w+12,22);c.fillStyle='#0b0b10';c.textBaseline='top';c.fillText(t,x,y+1)};
+const paint=()=>{const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;const dpr=Math.min(window.devicePixelRatio||1,2);
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+ const wh=Math.round(H*.28),sy=wh+8,sh=H-sy,cw=4,ch=3,cols=Math.ceil(W/cw),rows=Math.ceil(sh/ch),r=rng(11),gx=Math.max(W*.05,16);
+ c.fillStyle='#0b0b10';
+ const wy=(wh+34)/2,wa=(wh-34)/2;for(let x=0;x<W;x+=2){const t=x/W,s=at(t);let a=.03;if(s){const e=Math.sin(Math.PI*(t-s.a)/(s.b-s.a));a=s.k==='v'?.95*Math.sqrt(e):.3*e}const h=a*(.35+.65*r())*wa;c.fillRect(x,wy-h,1.4,Math.max(1,h*2))}
+ c.globalAlpha=.35;c.fillRect(0,wh+3,W,1);
+ for(let i=0;i<cols;i++){const t=(i+.5)*cw/W,s=at(t);let e=0,f0=0;if(s){const p=(t-s.a)/(s.b-s.a);e=Math.sin(Math.PI*p);if(s.k==='v')f0=s.f0a+(s.f0b-s.f0a)*p}
+  for(let j=0;j<rows;j++){const f=(j+.5)/rows*4000;let v;
+   if(!s)v=.05*r();
+   else if(s.k==='v'){const k=Math.max(1,Math.round(f/f0)),hm=Math.exp(-(((f-k*f0)/(f0*.22))**2)),F=s.F;
+    const env=Math.exp(-(((f-F[0])/120)**2))+.75*Math.exp(-(((f-F[1])/170)**2))+.5*Math.exp(-(((f-F[2])/230)**2))+.22*Math.exp(-f/900);
+    v=Math.sqrt(e)*env*(.3+.7*hm)*(.8+.2*r())}
+   else v=e*.55*Math.exp(-(((f-3200)/800)**2))*(.4+.6*r());
+   const a=Math.min(.95,Math.pow(v,.7)*1.05);if(a<.06)continue;c.globalAlpha=a;c.fillRect(i*cw,sy+sh-(j+1)*ch,cw-.6,ch-.6)}}
+ c.globalAlpha=1;c.lineCap='round';c.lineJoin='round';
+ for(const s of SEG){if(s.k!=='v')continue;c.beginPath();const m=(s.b-s.a)*.06;let first=true;
+  for(let x=(s.a+m)*W;x<=(s.b-m)*W;x+=2){const p=(x/W-s.a)/(s.b-s.a),f0=s.f0a+(s.f0b-s.f0a)*p+6*Math.sin(p*Math.PI),y=sy+sh-(f0-75)/225*sh;if(first){c.moveTo(x,y);first=false}else c.lineTo(x,y)}
+  c.strokeStyle='#0b0b10';c.lineWidth=5;c.stroke();c.strokeStyle='#ffffff';c.lineWidth=2.5;c.stroke()}
+ lab(c,'Waveform',gx,8);lab(c,W>560?'Spectrogram, 0–4 kHz':'Spectrogram',gx,sy+10);lab(c,W>720?'White line: pitch (F0), 75–300 Hz':'Pitch (F0)',W-gx,sy+10,true)};
+new ResizeObserver(paint).observe(cv);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paint);
+}
+</script>
+</body>
+</html>
